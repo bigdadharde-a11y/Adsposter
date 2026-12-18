@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Preserved Adsterra / External Script Slot -->
+  <script data-cfasync="false" src="https://afders.org/1/0f060a375e97caf2b0189897e775e6c5"></script>
+  <!-- New Ad Script Slot -->
+  <script data-cfasync="false" src="https://afders.org/1/e7b29cd3949bbb52d578bb01c4e81634"></script>
+  <!-- [OPTIONAL] PASTE YOUR ADSTERRA POPUNDER OR SOCIAL BAR SCRIPT HERE -->
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AdPulse Hub - Free Classifieds, Images & Short Video Ads</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+          animation: {
+            'gradient-xy': 'gradient-xy 8s ease infinite',
+            'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+          },
+          keyframes: {
+            'gradient-xy': {
+              '0%, 100%': { 'background-size': '200% 200%', 'background-position': 'left center' },
+              '50%': { 'background-size': '200% 200%', 'background-position': 'right center' }
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Hide scrollbar for clean horizontal reels strip */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    
+    /* Custom subtle reel animated gradients for sample videos */
+    .reel-bg-1 { background: linear-gradient(-45deg, #0f172a, #1d4ed8, #7c3aed, #0f172a); background-size: 400% 400%; animation: gradientShift 9s ease infinite; }
+    .reel-bg-2 { background: linear-gradient(-45deg, #064e3b, #059669, #0284c7, #0f172a); background-size: 400% 400%; animation: gradientShift 11s ease infinite; }
+    .reel-bg-3 { background: linear-gradient(-45deg, #701a75, #db2777, #ea580c, #1e1b4b); background-size: 400% 400%; animation: gradientShift 10s ease infinite; }
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 font-sans antialiased selection:bg-indigo-600 selection:text-white">
+
+  <!-- TOAST NOTIFICATION (Replaces alert()) -->
+  <div id="toast" class="fixed bottom-5 right-5 z-[100] hidden items-center gap-2 rounded-xl bg-slate-900 px-4 py-3 text-sm font-medium text-white shadow-xl transition-all duration-300">
+    <span id="toastIcon">✅</span>
+    <span id="toastMsg">Action completed!</span>
+  </div>
+
+  <!-- STICKY NAVIGATION BAR -->
+  <header class="sticky top-0 z-40 border-b border-slate-200/80 bg-white/85 backdrop-blur-md">
+    <div class="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
+      <!-- Brand Logo -->
+      <a href="#" class="flex items-center gap-2.5 shrink-0">
+        <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-600 to-blue-500 text-white shadow-md shadow-indigo-500/20">
+          <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+          </svg>
+        </div>
+        <div>
+          <span class="block text-lg font-extrabold tracking-tight text-slate-900 leading-none">AdPulse</span>
+          <span class="hidden text-[10px] font-semibold uppercase tracking-wider text-indigo-600 sm:block">Ads &amp; Reels Hub</span>
+        </div>
+      </a>
+
+      <!-- Search Bar -->
+      <div class="relative flex-1 max-w-md">
+        <svg class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 103.5 10.5a7.5 7.5 0 0013.15 6.15z"/>
+        </svg>
+        <input id="searchInput" type="search" placeholder="Search ads, reels, categories..." class="w-full rounded-xl border border-slate-200 bg-slate-100/80 py-2 pl-9 pr-4 text-sm text-slate-800 placeholder-slate-400 outline-none transition focus:border-indigo-500 focus:bg-white focus:ring-2 focus:ring-indigo-500/20">
+      </div>
+
+      <!-- CTA Button -->
+      <button onclick="openModal('ad')" class="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-gradient-to-r from-indigo-600 to-blue-600 px-3.5 py-2 text-sm font-semibold text-white shadow-md shadow-indigo-600/25 transition hover:from-indigo-700 hover:to-blue-700 active:scale-95 sm:px-4">
+        <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
+        </svg>
+        <span class="hidden sm:inline">Post Ad / Media</span>
+        <span class="sm:hidden">Post</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section class="relative overflow-hidden bg-slate-900 text-white">
+    <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-indigo-600/40 via-slate-900 to-slate-900"></div>
+    <div class="relative mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+      <div class="max-w-2xl">
+        <span class="inline-flex items-center gap-1.5 rounded-full bg-indigo-500/20 px-3 py-1 text-xs font-semibold text-indigo-300 ring-1 ring-inset ring-indigo-400/30">
+          🚀 Free Classifieds &amp; Short-Video Promotions
+        </span>
+        <h1 class="mt-4 text-3xl font-extrabold tracking-tight sm:text-5xl">
+          Promote Your Business with <span class="bg-gradient-to-r from-blue-400 to-violet-400 bg-clip-text text-transparent">Ads, Photos &amp; Reels</span>
+        </h1>
+        <p class="mt-4 text-base text-slate-300 sm:text-lg">
+          Reach visitors worldwide in seconds. Upload product images, launch 9:16 promotional short videos, and drive traffic straight to your website or store—100% free.
+        </p>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <button onclick="openModal('ad')" class="rounded-xl bg-white px-5 py-2.5 text-sm font-bold text-slate-900 shadow-lg transition hover:bg-slate-100 active:scale-95">
+            + Post Free Ad / Image
+          </button>
+          <button onclick="openModal('video')" class="inline-flex items-center gap-2 rounded-xl bg-indigo-600/90 px-5 py-2.5 text-sm font-bold text-white ring-1 ring-white/20 backdrop-blur transition hover:bg-indigo-500 active:scale-95">
+            <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            Upload Short Video (Reel)
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN CONTENT -->
+  <main class="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8 space-y-8">
+
+    <!-- TOP BANNER AD SLOT (e.g., 728x90 or 320x50) -->
+    <section class="flex min-h-[96px] flex-col items-center justify-center rounded-2xl border border-dashed border-slate-300 bg-white p-4 text-center shadow-sm" aria-label="Advertisement">
+      <span class="mb-1 text-[10px] font-bold uppercase tracking-widest text-slate-400">Advertisement</span>
+      <script data-cfasync="false" src="https://afders.org/1/e7b29cd3949bbb52d578bb01c4e81634"></script>
+      <!-- Paste your Top Banner Ad script below -->
+      <span class="text-xs text-slate-400">[Top Banner Ad Code - 728x90 / Responsive]</span>
+    </section>
+
+    <!-- SLEEK INLINE SOCIAL BANNER CARD -->
+    <section class="relative overflow-hidden rounded-2xl bg-gradient-to-r from-indigo-600 via-blue-600 to-violet-600 p-4 text-white shadow-lg shadow-indigo-500/20 sm:p-5" aria-label="Social Banner Offer">
+      <div class="relative z-10 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
+        <div class="flex items-center gap-3.5">
+          <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-white/20 text-2xl backdrop-blur-md">
+            🔥
+          </div>
+          <div>
+            <span class="inline-block rounded-full bg-white/20 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white backdrop-blur-sm">Sponsored Social Banner</span>
+            <h3 class="mt-1 text-base font-extrabold leading-tight sm:text-lg">Exclusive Trending Offer — Open Now!</h3>
+            <p class="text-xs text-indigo-100">Tap to discover top verified deals, tools &amp; community promotions.</p>
+          </div>
+        </div>
+        <a href="https://arwf.org/4/ade8a5d1953f7de1fb551212788c5d6c" target="_blank" rel="noopener noreferrer" class="w-full shrink-0 rounded-xl bg-white px-5 py-2.5 text-center text-sm font-bold text-indigo-700 shadow-md transition hover:bg-indigo-50 active:scale-95 sm:w-auto">
+          Open Offer &rarr;
+        </a>
+      </div>
+      <script data-cfasync="false" src="https://afders.org/1/e7b29cd3949bbb52d578bb01c4e81634"></script>
+    </section>
+
+    <!-- CATEGORY FILTER PILLS -->
+    <section class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="categoryFilters" aria-label="Category Filters">
+      <!-- Dynamically populated by JS -->
+    </section>
+
+    <!-- SHORT VIDEOS (REELS / SHORTS) STRIP -->
+    <section>
+      <div class="mb-4 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-rose-100 text-rose-600">
+            <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          </span>
+          <div>
+            <h2 class="text-lg font-bold text-slate-900 sm:text-xl">Promotional Short Videos</h2>
+            <p class="text-xs text-slate-500">Tap any reel to play/pause &amp; explore offers</p>
+          </div>
+        </div>
+        <button onclick="openModal('video')" class="text-xs font-semibold text-indigo-600 hover:text-indigo-700">+ Add Reel</button>
+      </div>
+
+      <div id="reelsContainer" class="flex gap-4 overflow-x-auto no-scrollbar pb-2 snap-x snap-mandatory">
+        <!-- Short Videos rendered here by JS -->
+      </div>
+    </section>
+
+    <!-- MIDDLE NATIVE / BANNER AD SLOT -->
+    <section class="flex min-h-[100px] flex-col items-center justify-center rounded-2xl border border-dashed border-slate-300 bg-white p-4 text-center shadow-sm" aria-label="Sponsored">
+      <span class="mb-1 text-[10px] font-bold uppercase tracking-widest text-slate-400">Sponsored</span>
+      <script data-cfasync="false" src="https://afders.org/1/0f060a375e97caf2b0189897e775e6c5"></script>
+      <script data-cfasync="false" src="https://afders.org/1/e7b29cd3949bbb52d578bb01c4e81634"></script>
+      <!-- Paste your Native Banner or 300x250 Ad script below -->
+      <a href="https://arwf.org/4/ade8a5d1953f7de1fb551212788c5d6c" target="_blank" rel="noopener noreferrer" class="mt-2 inline-flex items-center gap-1.5 rounded-lg bg-slate-100 px-3 py-1.5 text-xs font-semibold text-indigo-700 transition hover:bg-indigo-50">
+        Sponsored Offer &bull; Visit Now &rarr;
+      </a>
+    </section>
+
+    <!-- COMMUNITY ADS & IMAGE GRID -->
+    <section>
+      <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-lg font-bold text-slate-900 sm:text-xl">Latest Community Ads</h2>
+          <p class="text-xs text-slate-500"><span id="adsCount">0</span> active listings found</p>
+        </div>
+        <!-- Optional Direct Link Button -->
+        <a href="https://arwf.org/4/ade8a5d1953f7de1fb551212788c5d6c" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 rounded-xl bg-indigo-50 px-3.5 py-2 text-xs font-bold text-indigo-700 transition hover:bg-indigo-100">
+          🔥 Featured Offer
+        </a>
+      </div>
+
+      <div id="adsContainer" class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <!-- Ads rendered here by JS -->
+      </div>
+
+      <div id="emptyState" class="hidden rounded-2xl border border-slate-200 bg-white p-10 text-center">
+        <p class="text-base font-semibold text-slate-700">No matching ads or reels found.</p>
+        <p class="mt-1 text-sm text-slate-500">Try clearing your search or post the first listing in this category!</p>
+        <button onclick="openModal('ad')" class="mt-4 rounded-xl bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700">Post Now</button>
+      </div>
+    </section>
+
+    <!-- BOTTOM BANNER AD SLOT -->
+    <section class="flex min-h-[96px] flex-col items-center justify-center rounded-2xl border border-dashed border-slate-300 bg-white p-4 text-center shadow-sm" aria-label="Advertisement">
+      <span class="mb-1 text-[10px] font-bold uppercase tracking-widest text-slate-400">Advertisement</span>
+      <script data-cfasync="false" src="https://afders.org/1/0f060a375e97caf2b0189897e775e6c5"></script>
+      <!-- Paste your Bottom Banner Ad script below -->
+      <span class="text-xs text-slate-400">[Bottom Banner Ad Code]</span>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="mt-12 border-t border-slate-200 bg-white py-8 text-center">
+    <p class="text-sm font-semibold text-slate-700">AdPulse Hub &copy; 2026</p>
+    <p class="mt-1 text-xs text-slate-400">Free Classifieds, Image Promotions &amp; Short-Video Reels Platform.</p>
+  </footer>
+
+  <!-- FLOATING DISMISSIBLE SOCIAL BANNER BAR -->
+  <div id="floatingSocialBanner" class="fixed bottom-4 left-4 right-4 z-30 mx-auto flex max-w-xl items-center justify-between gap-3 rounded-2xl border border-indigo-200 bg-white/95 p-3 shadow-2xl shadow-slate-900/15 backdrop-blur-md">
+    <div class="flex items-center gap-3 min-w-0">
+      <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-600 to-blue-500 text-sm text-white shadow">🎁</span>
+      <div class="min-w-0">
+        <p class="truncate text-xs font-bold text-slate-900">Sponsored Social Offer</p>
+        <p class="truncate text-[11px] text-slate-500">Special partner link is live — check it out!</p>
+      </div>
+    </div>
+    <div class="flex shrink-0 items-center gap-1.5">
+      <a href="https://arwf.org/4/ade8a5d1953f7de1fb551212788c5d6c" target="_blank" rel="noopener noreferrer" class="rounded-xl bg-indigo-600 px-3 py-1.5 text-xs font-bold text-white transition hover:bg-indigo-700">
+        Open Now
+      </a>
+      <button type="button" onclick="document.getElementById('floatingSocialBanner').classList.add('hidden')" class="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-600" aria-label="Dismiss Social Banner">
+        <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- INTERACTIVE POST MODAL -->
+  <div id="postModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 p-4 backdrop-blur-sm">
+    <div class="relative w-full max-w-lg max-h-[92vh] overflow-y-auto rounded-2xl bg-white p-5 shadow-2xl sm:p-6">
+      <!-- Close Button -->
+      <button onclick="closeModal()" class="absolute right-4 top-4 rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700" aria-label="Close">
+        <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+
+      <h2 class="text-xl font-extrabold text-slate-900">Create a Free Listing</h2>
+      <p class="text-xs text-slate-500">Choose whether to post a standard image ad or a 9:16 short video reel.</p>
+
+      <!-- Tabs: Ad vs Short Video -->
+      <div class="mt-4 grid grid-cols-2 gap-2 rounded-xl bg-slate-100 p-1">
+        <button type="button" id="tabAd" onclick="switchPostType('ad')" class="rounded-lg bg-white py-2 text-xs font-bold text-slate-900 shadow-sm transition">
+          🖼️ Standard Ad / Image
+        </button>
+        <button type="button" id="tabVideo" onclick="switchPostType('video')" class="rounded-lg py-2 text-xs font-semibold text-slate-500 transition hover:text-slate-800">
+          🎬 Short Video (Reel)
+        </button>
+      </div>
+
+      <form id="postForm" class="mt-4 space-y-3.5">
+        <input type="hidden" id="postType" value="ad">
+
+        <div>
+          <label class="mb-1 block text-xs font-bold text-slate-700" for="postTitle">Title *</label>
+          <input type="text" id="postTitle" required maxlength="80" placeholder="e.g., Best Digital Marketing Tools 2026" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm outline-none focus:border-indigo-500 focus:bg-white">
+        </div>
+
+        <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <div>
+            <label class="mb-1 block text-xs font-bold text-slate-700" for="postCategory">Category *</label>
+            <select id="postCategory" required class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm outline-none focus:border-indigo-500 focus:bg-white">
+              <option value="Business & Services">Business &amp; Services</option>
+              <option value="Products & Deals">Products &amp; Deals</option>
+              <option value="Websites & Blogs">Websites &amp; Blogs</option>
+              <option value="Jobs & Freelance">Jobs &amp; Freelance</option>
+              <option value="Education & Courses">Education &amp; Courses</option>
+              <option value="Entertainment">Entertainment</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div>
+            <label class="mb-1 block text-xs font-bold text-slate-700" for="postPrice">Price / Tag (Optional)</label>
+            <input type="text" id="postPrice" maxlength="25" placeholder="e.g., Free, $19, 50% Off" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm outline-none focus:border-indigo-500 focus:bg-white">
+          </div>
+        </div>
+
+        <div>
+          <label class="mb-1 block text-xs font-bold text-slate-700" for="postDesc">Description *</label>
+          <textarea id="postDesc" rows="3" required maxlength="250" placeholder="Describe what you are promoting clearly..." class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm outline-none focus:border-indigo-500 focus:bg-white"></textarea>
+        </div>
+
+        <div>
+          <label class="mb-1 block text-xs font-bold text-slate-700" for="postLink">Website or Contact URL *</label>
+          <input type="url" id="postLink" required placeholder="https://example.com" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm outline-none focus:border-indigo-500 focus:bg-white">
+        </div>
+
+        <!-- Media Upload / External URL -->
+        <div class="rounded-xl border border-dashed border-slate-300 bg-slate-50 p-3.5">
+          <label id="mediaLabel" class="mb-1.5 block text-xs font-bold text-slate-700">Upload Image or Paste Image URL</label>
+          <input type="file" id="mediaFile" accept="image/*" class="block w-full text-xs text-slate-500 file:mr-3 file:rounded-lg file:border-0 file:bg-indigo-100 file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-indigo-700 hover:file:bg-indigo-200">
+          <div class="my-2 text-center text-[10px] font-bold uppercase text-slate-400">OR</div>
+          <input type="url" id="mediaUrl" placeholder="Paste Image URL (https://...)" class="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs outline-none focus:border-indigo-500">
+          
+          <!-- Live Preview Area -->
+          <div id="mediaPreviewBox" class="mt-3 hidden overflow-hidden rounded-xl border border-slate-200 bg-slate-900">
+            <img id="imgPreview" class="hidden max-h-48 w-full object-cover" alt="Preview">
+            <video id="vidPreview" class="hidden max-h-56 w-full object-cover" controls muted playsinline></video>
+          </div>
+        </div>
+
+        <button type="submit" class="w-full rounded-xl bg-gradient-to-r from-indigo-600 to-blue-600 py-3 text-sm font-bold text-white shadow-lg shadow-indigo-600/25 transition hover:from-indigo-700 hover:to-blue-700 active:scale-[0.99]">
+          Publish Now
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const CATEGORIES = [
+      'All',
+      'Business & Services',
+      'Products & Deals',
+      'Websites & Blogs',
+      'Jobs & Freelance',
+      'Education & Courses',
+      'Entertainment',
+      'Other'
+    ];
+
+    const DEFAULT_LISTINGS = [
+      {
+        id: 'reel-1',
+        type: 'video',
+        title: 'AI Video Editor Pro — 50% Launch Deal',
+        category: 'Products & Deals',
+        price: '50% Off',
+        desc: 'Create viral short videos and promotional reels in 60 seconds with zero editing skills.',
+        link: 'https://arwf.org/4/ade8a5d1953f7de1fb551212788c5d6c',
+        media: '',
+        gradientClass: 'reel-bg-1',
+        date: 'Featured',
+        likes: 128
+      },
+      {
+        id: 'reel-2',
+        type: 'video',
+        title: 'Grow Your Local Store Fast in 2026',
+        category: 'Business & Services',
+        price: 'Free Guide',
+        desc: 'Watch our quick 3-step blueprint to turn viewers into loyal paying customers.',
+        link: 'https://arwf.org/4/ade8a5d1953f7de1fb551212788c5d6c',
+        media: '',
+        gradientClass: 'reel-bg-2',
+        date: 'Featured',
+        likes: 94
+      },
+      {
+        id: 'reel-3',
+        type: 'video',
+        title: 'Top Weekend Music & Creator Fest',
+        category: 'Entertainment',
+        price: 'Live Now',
+        desc: 'Join thousands of creators showcasing short films, beats, and brand promos live.',
+        link: 'https://arwf.org/4/ade8a5d1953f7de1fb551212788c5d6c',
+        media: '',
+        gradientClass: 'reel-bg-3',
+        date: 'Trending',
+        likes: 215
+      },
+      {
+        id: 'ad-1',
+        type: 'ad',
+        title: 'Web Design & SEO Optimization',
+        category: 'Business & Services',
+        price: '$99 Start',
+        desc: 'Get a fast, mobile-friendly website built for small businesses, agencies, and online stores.',
+        link: 'https://arwf.org/4/ade8a5d1953f7de1fb551212788c5d6c',
+        media: 'https://placehold.co/600x360/1e293b/ffffff?text=Web+Design+%26+SEO',
+        date: 'Featured',
+        likes: 42
+      },
+      {
+        id: 'ad-2',
+        type: 'ad',
+        title: 'Free Productivity & Study Templates',
+        category: 'Education & Courses',
+        price: 'Free',
+        desc: 'Download daily planners, project trackers, and study checklists to organize your work schedule.',
+        link: 'https://arwf.org/4/ade8a5d1953f7de1fb551212788c5d6c',
+        media: 'https://placehold.co/600x360/4f46e5/ffffff?text=Productivity+Templates',
+        date: 'Featured',
+        likes: 67
+      },
+      {
+        id: 'ad-3',
+        type: 'ad',
+        title: 'Remote Social Media Manager Needed',
+        category: 'Jobs & Freelance',
+        price: 'Remote',
+        desc: 'Help exciting startups manage short-form video ads, reels, and community engagement.',
+        link: 'https://arwf.org/4/ade8a5d1953f7de1fb551212788c5d6c',
+        media: 'https://placehold.co/600x360/0f766e/ffffff?text=Hiring+Now',
+        date: 'New',
+        likes: 31
+      }
+    ];
+
+    const STORAGE_KEY = 'adpulse_hub_listings_v1';
+    let activeCategory = 'All';
+    let searchQuery = '';
+    let selectedFileDataUrl = '';
+    let selectedObjectUrl = '';
+
+    // Load & Save Helpers
+    function getListings() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        return saved ? JSON.parse(saved) : DEFAULT_LISTINGS;
+      } catch (e) {
+        return DEFAULT_LISTINGS;
+      }
+    }
+
+    function saveListings(items) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+        return true;
+      } catch (e) {
+        showToast('Storage full for large media — showing for this session!', '⚠️');
+        return false;
+      }
+    }
+
+    // Keep in-memory copy so large local video blobs still play immediately
+    let sessionListings = getListings();
+
+    function escapeHTML(str) {
+      const div = document.createElement('div');
+      div.textContent = str || '';
+      return div.innerHTML;
+    }
+
+    function showToast(msg, icon = '✅') {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMsg').textContent = msg;
+      document.getElementById('toastIcon').textContent = icon;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 3000);
+    }
+
+    // Render Category Pills
+    function renderCategories() {
+      const container = document.getElementById('categoryFilters');
+      container.innerHTML = '';
+      CATEGORIES.forEach(cat => {
+        const isActive = cat === activeCategory;
+        const btn = document.createElement('button');
+        btn.className = `shrink-0 rounded-full px-4 py-1.5 text-xs font-semibold transition ${
+          isActive
+            ? 'bg-slate-900 text-white shadow-sm'
+            : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-100'
+        }`;
+        btn.textContent = cat;
+        btn.onclick = () => {
+          activeCategory = cat;
+          renderCategories();
+          renderFeeds();
+        };
+        container.appendChild(btn);
+      });
+    }
+
+    // Like Handler
+    function toggleLike(id) {
+      const item = sessionListings.find(x => x.id === id);
+      if (!item) return;
+      item._liked = !item._liked;
+      item.likes = (item.likes || 0) + (item._liked ? 1 : -1);
+      saveListings(sessionListings.filter(x => !x.isBlob));
+      renderFeeds();
+    }
+
+    // Share Handler (uses execCommand fallback)
+    function shareItem(title, link) {
+      const text = `${title} - ${link}`;
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Link copied to clipboard!');
+      } catch (e) {
+        showToast('Ready to share!', '🔗');
+      }
+      document.body.removeChild(ta);
+    }
+
+    // Play/Pause Short Video on Tap
+    function toggleVideoPlay(el) {
+      const vid = el.querySelector('video');
+      const playIcon = el.querySelector('.play-indicator');
+      if (!vid) return;
+      if (vid.paused) {
+        vid.play();
+        if (playIcon) playIcon.classList.add('opacity-0');
+      } else {
+        vid.pause();
+        if (playIcon) playIcon.classList.remove('opacity-0');
+      }
+    }
+
+    function toggleMute(e, btn) {
+      e.stopPropagation();
+      const card = btn.closest('.reel-card');
+      const vid = card.querySelector('video');
+      if (!vid) return;
+      vid.muted = !vid.muted;
+      btn.textContent = vid.muted ? '🔇' : '🔊';
+    }
+
+    // Render Dual Feeds
+    function renderFeeds() {
+      const q = searchQuery.toLowerCase().trim();
+      const filtered = sessionListings.filter(item => {
+        const matchCat = activeCategory === 'All' || item.category === activeCategory;
+        const matchSearch =
+          !q ||
+          item.title.toLowerCase().includes(q) ||
+          item.desc.toLowerCase().includes(q) ||
+          item.category.toLowerCase().includes(q);
+        return matchCat && matchSearch;
+      });
+
+      const reels = filtered.filter(x => x.type === 'video');
+      const ads = filtered.filter(x => x.type === 'ad');
+
+      // Render Reels
+      const reelsContainer = document.getElementById('reelsContainer');
+      reelsContainer.innerHTML = '';
+      if (reels.length === 0) {
+        reelsContainer.innerHTML = `<div class="w-full rounded-2xl border border-dashed border-slate-300 bg-white p-6 text-center text-xs text-slate-500">No short videos in this category yet. Click <strong>+ Add Reel</strong> to upload one!</div>`;
+      } else {
+        reels.forEach(reel => {
+          const card = document.createElement('article');
+          card.className = 'reel-card relative h-[380px] w-[225px] shrink-0 snap-start overflow-hidden rounded-2xl bg-slate-900 text-white shadow-lg transition hover:-translate-y-1 sm:w-[240px] cursor-pointer';
+          card.onclick = () => toggleVideoPlay(card);
+
+          const mediaHtml = reel.media
+            ? `<video src="${escapeHTML(reel.media)}" class="absolute inset-0 h-full w-full object-cover" loop muted playsinline autoplay></video>`
+            : `<div class="absolute inset-0 ${reel.gradientClass || 'reel-bg-1'}"></div>
+               <div class="absolute inset-0 flex items-center justify-center">
+                 <div class="flex h-14 w-14 items-center justify-center rounded-full bg-white/20 backdrop-blur-md ring-1 ring-white/30">
+                   <svg class="h-7 w-7 translate-x-0.5 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                 </div>
+               </div>`;
+
+          card.innerHTML = `
+            ${mediaHtml}
+            <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-black/30"></div>
+            
+            <!-- Top Bar -->
+            <div class="relative z-10 flex items-center justify-between p-3">
+              <span class="rounded-full bg-white/20 px-2.5 py-0.5 text-[10px] font-bold backdrop-blur-md">${escapeHTML(reel.category)}</span>
+              ${reel.media ? `<button onclick="toggleMute(event, this)" class="flex h-7 w-7 items-center justify-center rounded-full bg-black/40 text-xs backdrop-blur-md">🔇</button>` : ''}
+            </div>
+
+            <!-- Play Indicator -->
+            ${reel.media ? `<div class="play-indicator pointer-events-none absolute inset-0 flex items-center justify-center opacity-0 transition-opacity"><div class="flex h-12 w-12 items-center justify-center rounded-full bg-black/50 backdrop-blur"><svg class="h-6 w-6 translate-x-0.5 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div>` : ''}
+
+            <!-- Bottom Overlay Info -->
+            <div class="absolute inset-x-0 bottom-0 z-10 p-3.5">
+              ${reel.price ? `<span class="mb-1 inline-block rounded bg-indigo-500 px-2 py-0.5 text-[10px] font-bold uppercase">${escapeHTML(reel.price)}</span>` : ''}
+              <h3 class="line-clamp-2 text-sm font-bold leading-snug">${escapeHTML(reel.title)}</h3>
+              <p class="mt-1 line-clamp-2 text-[11px] text-slate-200/90">${escapeHTML(reel.desc)}</p>
+              
+              <div class="mt-3 flex items-center justify-between gap-2">
+                <button onclick="event.stopPropagation(); toggleLike('${escapeHTML(reel.id)}')" class="inline-flex items-center gap-1 rounded-lg bg-white/15 px-2.5 py-1.5 text-[11px] font-semibold backdrop-blur hover:bg-white/25">
+                  <span>${reel._liked ? '❤️' : '🤍'}</span> ${reel.likes || 0}
+                </button>
+                <a href="${escapeHTML(reel.link)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="flex-1 rounded-lg bg-white py-1.5 text-center text-[11px] font-bold text-slate-900 transition hover:bg-slate-100">
+                  Visit Link
+                </a>
+              </div>
+            </div>
+          `;
+          reelsContainer.appendChild(card);
+        });
+      }
+
+      // Render Standard Ads Grid
+      const adsContainer = document.getElementById('adsContainer');
+      const emptyState = document.getElementById('emptyState');
+      document.getElementById('adsCount').textContent = ads.length;
+      adsContainer.innerHTML = '';
+
+      if (ads.length === 0) {
+        emptyState.classList.remove('hidden');
+      } else {
+        emptyState.classList.add('hidden');
+        ads.forEach(ad => {
+          const card = document.createElement('article');
+          card.className = 'group flex flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg';
+
+          const fallbackImg = `https://placehold.co/600x360/0f172a/ffffff?text=${encodeURIComponent(ad.category)}`;
+          const imgSrc = ad.media || fallbackImg;
+
+          card.innerHTML = `
+            <div class="relative aspect-[16/9] w-full overflow-hidden bg-slate-100">
+              <img src="${escapeHTML(imgSrc)}" onerror="this.src='${fallbackImg}'" alt="${escapeHTML(ad.title)}" class="h-full w-full object-cover transition duration-300 group-hover:scale-105">
+              <span class="absolute left-3 top-3 rounded-lg bg-white/90 px-2.5 py-1 text-[10px] font-bold text-slate-800 shadow-sm backdrop-blur">${escapeHTML(ad.category)}</span>
+              ${ad.price ? `<span class="absolute right-3 top-3 rounded-lg bg-indigo-600 px-2.5 py-1 text-[10px] font-bold text-white shadow-sm">${escapeHTML(ad.price)}</span>` : ''}
+            </div>
+            <div class="flex flex-1 flex-col p-4">
+              <h3 class="text-base font-bold text-slate-900 line-clamp-1">${escapeHTML(ad.title)}</h3>
+              <p class="mt-1.5 text-sm text-slate-600 line-clamp-2 flex-1">${escapeHTML(ad.desc)}</p>
+              
+              <div class="mt-4 flex items-center justify-between border-t border-slate-100 pt-3">
+                <div class="flex items-center gap-2">
+                  <button onclick="toggleLike('${escapeHTML(ad.id)}')" class="inline-flex items-center gap-1 rounded-lg bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-200">
+                    <span>${ad._liked ? '❤️' : '🤍'}</span> ${ad.likes || 0}
+                  </button>
+                  <button onclick="shareItem('${escapeHTML(ad.title)}', '${escapeHTML(ad.link)}')" class="rounded-lg bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-200" title="Copy Share Link">
+                    🔗
+                  </button>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="text-[11px] text-slate-400">${escapeHTML(ad.date)}</span>
+                  <a href="${escapeHTML(ad.link)}" target="_blank" rel="noopener noreferrer" class="rounded-xl bg-indigo-600 px-3.5 py-1.5 text-xs font-bold text-white transition hover:bg-indigo-700">
+                    Visit Link
+                  </a>
+                </div>
+              </div>
+            </div>
+          `;
+          adsContainer.appendChild(card);
+        });
+      }
+    }
+
+    // Modal & Post Type Logic
+    function openModal(type = 'ad') {
+      document.getElementById('postModal').classList.remove('hidden');
+      document.getElementById('postModal').classList.add('flex');
+      switchPostType(type);
+    }
+
+    function closeModal() {
+      document.getElementById('postModal').classList.add('hidden');
+      document.getElementById('postModal').classList.remove('flex');
+      resetMediaPreview();
+    }
+
+    function switchPostType(type) {
+      document.getElementById('postType').value = type;
+      const tabAd = document.getElementById('tabAd');
+      const tabVideo = document.getElementById('tabVideo');
+      const mediaFile = document.getElementById('mediaFile');
+      const mediaUrl = document.getElementById('mediaUrl');
+      const mediaLabel = document.getElementById('mediaLabel');
+
+      resetMediaPreview();
+
+      if (type === 'video') {
+        tabVideo.className = 'rounded-lg bg-white py-2 text-xs font-bold text-slate-900 shadow-sm transition';
+        tabAd.className = 'rounded-lg py-2 text-xs font-semibold text-slate-500 transition hover:text-slate-800';
+        mediaFile.accept = 'video/*';
+        mediaUrl.placeholder = 'Paste MP4 Video URL (https://...)';
+        mediaLabel.textContent = 'Upload Short Video (MP4/WebM) or Paste Video URL';
+      } else {
+        tabAd.className = 'rounded-lg bg-white py-2 text-xs font-bold text-slate-900 shadow-sm transition';
+        tabVideo.className = 'rounded-lg py-2 text-xs font-semibold text-slate-500 transition hover:text-slate-800';
+        mediaFile.accept = 'image/*';
+        mediaUrl.placeholder = 'Paste Image URL (https://...)';
+        mediaLabel.textContent = 'Upload Image or Paste Image URL';
+      }
+    }
+
+    function resetMediaPreview() {
+      selectedFileDataUrl = '';
+      selectedObjectUrl = '';
+      document.getElementById('mediaFile').value = '';
+      document.getElementById('mediaUrl').value = '';
+      document.getElementById('mediaPreviewBox').classList.add('hidden');
+      document.getElementById('imgPreview').classList.add('hidden');
+      document.getElementById('vidPreview').classList.add('hidden');
+    }
+
+    // Live File Upload Preview
+    document.getElementById('mediaFile').addEventListener('change', function (e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const type = document.getElementById('postType').value;
+      const previewBox = document.getElementById('mediaPreviewBox');
+      const imgPrev = document.getElementById('imgPreview');
+      const vidPrev = document.getElementById('vidPreview');
+
+      previewBox.classList.remove('hidden');
+
+      if (type === 'video' || file.type.startsWith('video/')) {
+        selectedObjectUrl = URL.createObjectURL(file);
+        vidPrev.src = selectedObjectUrl;
+        vidPrev.classList.remove('hidden');
+        imgPrev.classList.add('hidden');
+      } else {
+        const reader = new FileReader();
+        reader.onload = function (ev) {
+          selectedFileDataUrl = ev.target.result;
+          imgPrev.src = selectedFileDataUrl;
+          imgPrev.classList.remove('hidden');
+          vidPrev.classList.add('hidden');
+        };
+        reader.readAsDataURL(file);
+      }
+    });
+
+    // Live URL Preview
+    document.getElementById('mediaUrl').addEventListener('input', function (e) {
+      const url = e.target.value.trim();
+      const type = document.getElementById('postType').value;
+      const previewBox = document.getElementById('mediaPreviewBox');
+      const imgPrev = document.getElementById('imgPreview');
+      const vidPrev = document.getElementById('vidPreview');
+
+      if (!url) {
+        if (!selectedFileDataUrl && !selectedObjectUrl) previewBox.classList.add('hidden');
+        return;
+      }
+      previewBox.classList.remove('hidden');
+      if (type === 'video') {
+        vidPrev.src = url;
+        vidPrev.classList.remove('hidden');
+        imgPrev.classList.add('hidden');
+      } else {
+        imgPrev.src = url;
+        imgPrev.classList.remove('hidden');
+        vidPrev.classList.add('hidden');
+      }
+    });
+
+    // Form Submission
+    document.getElementById('postForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const type = document.getElementById('postType').value;
+      const urlInput = document.getElementById('mediaUrl').value.trim();
+      const finalMedia = selectedObjectUrl || selectedFileDataUrl || urlInput || '';
+
+      const newPost = {
+        id: 'post-' + Date.now(),
+        type: type,
+        title: document.getElementById('postTitle').value.trim(),
+        category: document.getElementById('postCategory').value,
+        price: document.getElementById('postPrice').value.trim(),
+        desc: document.getElementById('postDesc').value.trim(),
+        link: document.getElementById('postLink').value.trim(),
+        media: finalMedia,
+        isBlob: Boolean(selectedObjectUrl),
+        gradientClass: 'reel-bg-' + ((Math.floor(Math.random() * 3) % 3) + 1),
+        date: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }),
+        likes: 0
+      };
+
+      sessionListings.unshift(newPost);
+      saveListings(sessionListings.filter(x => !x.isBlob));
+
+      document.getElementById('postForm').reset();
+      closeModal();
+      renderFeeds();
+      showToast(type === 'video' ? 'Short video reel published!' : 'Ad published successfully!');
+    });
+
+    // Search Input Listener
+    document.getElementById('searchInput').addEventListener('input', function (e) {
+      searchQuery = e.target.value;
+      renderFeeds();
+    });
+
+    // Close modal when clicking outside
+    document.getElementById('postModal').addEventListener('click', function (e) {
+      if (e.target === this) closeModal();
+    });
+
+    // Init
+    renderCategories();
+    renderFeeds();
+  </script>
+</body>
+</html>
